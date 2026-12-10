@@ -1,11 +1,1044 @@
 <!DOCTYPE html>
-  <html lang="es">
-  <head>
+<html lang="es">
+<head>
   <meta charset="UTF-8">
-  <title>Mi primera web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFit</title>
+  <style>
+    :root {
+      --primary: #5B3FA8;
+      --primary-dark: #472F87;
+      --primary-light: #F3EFFB;
+      --text-main: #1F1D2B;
+      --text-muted: #646175;
+      --bg-body: #F8F7FC;
+      --bg-card: #FFFFFF;
+      --border: #E5E1F2;
+      --error: #D92D20;
+      --success: #039855;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(91, 63, 168, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 76px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header / Top Nav */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: background-color 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #3E277D 100%);
+      color: #FFFFFF;
+      padding: 52px 16px;
+      border-radius: 0 0 24px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .hero .btn-hero {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero .btn-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    /* Cómo funciona */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .step-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Tarjetas de clases */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .class-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .class-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .class-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .spots-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .class-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Flujo Reservar */
+    .booking-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .progress-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-labels span.active {
+      color: var(--primary);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--primary-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 33.33%;
+      transition: width 0.3s ease;
+    }
+
+    .booking-step {
+      display: none;
+    }
+
+    .booking-step.active {
+      display: block;
+    }
+
+    .booking-step h3 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+
+    .option-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .form-control.invalid {
+      border-color: var(--error);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .step-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Confirmación */
+    .confirmation-box {
+      display: none;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .confirmation-box.active {
+      display: block;
+    }
+
+    .check-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #D1FADF;
+      color: var(--success);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-weight: 700;
+    }
+
+    .confirmation-box h3 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .summary-card p {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-box {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 20px;
+      border: 1px dashed var(--primary);
+    }
+
+    /* Planes, FAQ & Contacto */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .plan-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0 14px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    /* Barra de navegación inferior fija en celular */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 200;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .mobile-bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      gap: 3px;
+      padding: 4px 6px;
+    }
+
+    .mobile-bottom-nav a.active,
+    .mobile-bottom-nav a:hover {
+      color: var(--primary);
+    }
+
+    .mobile-bottom-nav svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Desktop >= 768px */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .mobile-bottom-nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 76px 24px;
+        border-radius: 24px;
+        margin: 20px auto 0;
+        max-width: 1088px;
+      }
+
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .classes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .plans-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .option-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
 <body>
-<h1>Hola! Esta es mi primera pagina en GitHub Pages</h1>
-  <p>Hecha por oscurlord31 para el examen de HCI.</p>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#inicio" class="logo">GymFit</a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="#reservar" class="btn-primary">Reservar</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h1>Reserva tu clase sin hacer cola</h1>
+        <p>Elige tu entrenamiento favorito, asegura tu cupo en segundos y entrena a tu ritmo.</p>
+        <a href="#reservar" class="btn-hero">Reservar ahora</a>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container">
+        <h2 class="section-title">Cómo funciona</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <div>
+              <h3>Elegir clase</h3>
+              <p>Explora las disciplinas disponibles y revisa los cupos en tiempo real.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <div>
+              <h3>Día y hora</h3>
+              <p>Selecciona el turno que mejor se adapte a tu rutina semanal.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <div>
+              <h3>Tus datos</h3>
+              <p>Ingresa tu nombre y DNI para recibir tu código de acceso inmediato.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clases">
+      <div class="container">
+        <h2 class="section-title">Clases</h2>
+        <div class="classes-grid">
+          <article class="class-card">
+            <div>
+              <div class="class-header">
+                <h3>Spinning</h3>
+                <span class="spots-badge">8 cupos disponibles</span>
+              </div>
+              <p class="class-meta">45 min · Alta intensidad · Sala Ciclo</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="preselectClass('Spinning')">Elegir clase</button>
+          </article>
+
+          <article class="class-card">
+            <div>
+              <div class="class-header">
+                <h3>Funcional</h3>
+                <span class="spots-badge">5 cupos disponibles</span>
+              </div>
+              <p class="class-meta">50 min · Fuerza y resistencia · Zona Turf</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="preselectClass('Funcional')">Elegir clase</button>
+          </article>
+
+          <article class="class-card">
+            <div>
+              <div class="class-header">
+                <h3>Yoga</h3>
+                <span class="spots-badge">12 cupos disponibles</span>
+              </div>
+              <p class="class-meta">60 min · Flexibilidad y balance · Estudio Zen</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="preselectClass('Yoga')">Elegir clase</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservar">
+      <div class="container">
+        <h2 class="section-title">Reservar</h2>
+        <div class="booking-box">
+          <div id="booking-flow">
+            <div class="progress-wrapper">
+              <div class="progress-labels">
+                <span id="lbl-step-1" class="active">1) Elegir clase</span>
+                <span id="lbl-step-2">2) Día y hora</span>
+                <span id="lbl-step-3">3) Tus datos</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+              </div>
+            </div>
+
+            <!-- Paso 1 -->
+            <div id="step-1" class="booking-step active">
+              <h3>1) Elegir clase</h3>
+              <div class="option-list" id="class-options">
+                <div class="option-item" data-value="Spinning" onclick="selectOption('class', this)">
+                  <strong>Spinning</strong>
+                  <span>8 cupos</span>
+                </div>
+                <div class="option-item" data-value="Funcional" onclick="selectOption('class', this)">
+                  <strong>Funcional</strong>
+                  <span>5 cupos</span>
+                </div>
+                <div class="option-item" data-value="Yoga" onclick="selectOption('class', this)">
+                  <strong>Yoga</strong>
+                  <span>12 cupos</span>
+                </div>
+                <div class="option-item" data-value="Cross Training" onclick="selectOption('class', this)">
+                  <strong>Cross Training</strong>
+                  <span>6 cupos</span>
+                </div>
+              </div>
+              <p id="err-step-1" class="error-msg">Por favor, selecciona una clase.</p>
+              <div class="step-actions" style="justify-content: flex-end;">
+                <button type="button" class="btn-primary" onclick="nextStep(1)">Siguiente</button>
+              </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div id="step-2" class="booking-step">
+              <h3>2) Día y hora</h3>
+              <div class="form-group">
+                <label for="booking-day">Día</label>
+                <select id="booking-day" class="form-control">
+                  <option value="">Selecciona un día</option>
+                  <option value="Lunes">Lunes</option>
+                  <option value="Martes">Martes</option>
+                  <option value="Miércoles">Miércoles</option>
+                  <option value="Jueves">Jueves</option>
+                  <option value="Viernes">Viernes</option>
+                  <option value="Sábado">Sábado</option>
+                </select>
+                <p id="err-day" class="error-msg">Por favor, selecciona un día.</p>
+              </div>
+              <div class="form-group">
+                <label for="booking-time">Hora</label>
+                <select id="booking-time" class="form-control">
+                  <option value="">Selecciona una hora</option>
+                  <option value="07:00 AM">07:00 AM</option>
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="08:00 PM">08:00 PM</option>
+                </select>
+                <p id="err-time" class="error-msg">Por favor, selecciona una hora.</p>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn-outline" onclick="prevStep(2)">Anterior</button>
+                <button type="button" class="btn-primary" onclick="nextStep(2)">Siguiente</button>
+              </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div id="step-3" class="booking-step">
+              <h3>3) Tus datos</h3>
+              <div class="form-group">
+                <label for="user-name">Nombre</label>
+                <input type="text" id="user-name" class="form-control" placeholder="Ingresa tu nombre completo">
+                <p id="err-name" class="error-msg">El campo nombre es obligatorio.</p>
+              </div>
+              <div class="form-group">
+                <label for="user-dni">DNI</label>
+                <input type="text" id="user-dni" class="form-control" placeholder="Ingresa tu DNI">
+                <p id="err-dni" class="error-msg">El campo DNI es obligatorio.</p>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn-outline" onclick="prevStep(3)">Anterior</button>
+                <button type="button" class="btn-primary" onclick="confirmBooking()">Confirmar reserva</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirmación final -->
+          <div id="confirmation" class="confirmation-box">
+            <div class="check-circle">✓</div>
+            <h3>¡Cupo reservado!</h3>
+            <div class="code-box" id="booking-code">GF-0000</div>
+            <div class="summary-card">
+              <p><span>Clase:</span> <strong id="sum-class">-</strong></p>
+              <p><span>Día y hora:</span> <strong id="sum-datetime">-</strong></p>
+              <p><span>Nombre:</span> <strong id="sum-name">-</strong></p>
+              <p><span>DNI:</span> <strong id="sum-dni">-</strong></p>
+            </div>
+            <button type="button" class="btn-primary" onclick="resetBooking()">Hacer otra reserva</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes">
+      <div class="container">
+        <h2 class="section-title">Planes</h2>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <h3>Plan Básico</h3>
+            <div class="plan-price">S/ 89 / mes</div>
+            <p class="class-meta">Acceso a sala de máquinas y 4 clases grupales al mes.</p>
+          </div>
+          <div class="plan-card featured">
+            <h3>Plan Total</h3>
+            <div class="plan-price">S/ 129 / mes</div>
+            <p class="class-meta">Clases ilimitadas, reservas prioritarias y evaluación física.</p>
+          </div>
+          <div class="plan-card">
+            <h3>Plan Dúo</h3>
+            <div class="plan-price">S/ 219 / mes</div>
+            <p class="class-meta">Entrena con un acompañante con acceso libre a todas las clases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Con cuánta anticipación puedo reservar?</summary>
+            <p>Puedes reservar tu cupo hasta con 7 días de anticipación desde la web o celular.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué necesito mostrar al llegar al gimnasio?</summary>
+            <p>Solo presenta tu código de reserva y tu DNI en recepción 10 minutos antes de iniciar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo cancelar o cambiar mi horario?</summary>
+            <p>Sí, puedes reprogramar sin costo hasta 2 horas antes del inicio de la clase.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-card">
+          <p><strong>GymFit Central</strong></p>
+          <p class="class-meta">Av. Principal 123 · Lunes a Sábado de 6:00 AM a 10:00 PM</p>
+          <p class="class-meta" style="margin-top: 8px;">hola@gymfit.com · (01) 555-0199</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+    <a href="#inicio" class="active">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#reservar">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+      <span>Reservar</span>
+    </a>
+    <a href="#clases">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Horario</span>
+    </a>
+    <a href="#faq">
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Avisos</span>
+    </a>
+    <a href="#contacto">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+      <span>Perfil</span>
+    </a>
+  </nav>
+
+  <script>
+    let selectedClass = "";
+
+    function selectOption(type, el) {
+      if (type === "class") {
+        document.querySelectorAll("#class-options .option-item").forEach(item => {
+          item.classList.remove("selected");
+        });
+        el.classList.add("selected");
+        selectedClass = el.getAttribute("data-value");
+        document.getElementById("err-step-1").classList.remove("visible");
+      }
+    }
+
+    function preselectClass(className) {
+      const options = document.querySelectorAll("#class-options .option-item");
+      options.forEach(item => {
+        if (item.getAttribute("data-value") === className) {
+          selectOption("class", item);
+        }
+      });
+      document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateProgress(step) {
+      const fill = document.getElementById("progress-fill");
+      fill.style.width = (step * 33.33) + "%";
+      for (let i = 1; i <= 3; i++) {
+        const lbl = document.getElementById("lbl-step-" + i);
+        lbl.classList.toggle("active", i <= step);
+      }
+    }
+
+    function showStep(step) {
+      document.querySelectorAll(".booking-step").forEach(s => s.classList.remove("active"));
+      document.getElementById("step-" + step).classList.add("active");
+      updateProgress(step);
+    }
+
+    function nextStep(current) {
+      if (current === 1) {
+        if (!selectedClass) {
+          document.getElementById("err-step-1").classList.add("visible");
+          return;
+        }
+        showStep(2);
+      } else if (current === 2) {
+        const dayEl = document.getElementById("booking-day");
+        const timeEl = document.getElementById("booking-time");
+        const errDay = document.getElementById("err-day");
+        const errTime = document.getElementById("err-time");
+        let valid = true;
+
+        if (!dayEl.value.trim()) {
+          dayEl.classList.add("invalid");
+          errDay.classList.add("visible");
+          valid = false;
+        } else {
+          dayEl.classList.remove("invalid");
+          errDay.classList.remove("visible");
+        }
+
+        if (!timeEl.value.trim()) {
+          timeEl.classList.add("invalid");
+          errTime.classList.add("visible");
+          valid = false;
+        } else {
+          timeEl.classList.remove("invalid");
+          errTime.classList.remove("visible");
+        }
+
+        if (valid) showStep(3);
+      }
+    }
+
+    function prevStep(current) {
+      showStep(current - 1);
+    }
+
+    function confirmBooking() {
+      const nameEl = document.getElementById("user-name");
+      const dniEl = document.getElementById("user-dni");
+      const errName = document.getElementById("err-name");
+      const errDni = document.getElementById("err-dni");
+      let valid = true;
+
+      if (!nameEl.value.trim()) {
+        nameEl.classList.add("invalid");
+        errName.classList.add("visible");
+        valid = false;
+      } else {
+        nameEl.classList.remove("invalid");
+        errName.classList.remove("visible");
+      }
+
+      if (!dniEl.value.trim()) {
+        dniEl.classList.add("invalid");
+        errDni.classList.add("visible");
+        valid = false;
+      } else {
+        dniEl.classList.remove("invalid");
+        errDni.classList.remove("visible");
+      }
+
+      if (!valid) return;
+
+      const day = document.getElementById("booking-day").value;
+      const time = document.getElementById("booking-time").value;
+      const code = "GF-" + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById("booking-code").textContent = code;
+      document.getElementById("sum-class").textContent = selectedClass;
+      document.getElementById("sum-datetime").textContent = day + " · " + time;
+      document.getElementById("sum-name").textContent = nameEl.value.trim();
+      document.getElementById("sum-dni").textContent = dniEl.value.trim();
+
+      document.getElementById("booking-flow").style.display = "none";
+      document.getElementById("confirmation").classList.add("active");
+    }
+
+    function resetBooking() {
+      selectedClass = "";
+      document.querySelectorAll("#class-options .option-item").forEach(item => item.classList.remove("selected"));
+      document.getElementById("booking-day").value = "";
+      document.getElementById("booking-time").value = "";
+      document.getElementById("user-name").value = "";
+      document.getElementById("user-dni").value = "";
+      document.querySelectorAll(".form-control").forEach(el => el.classList.remove("invalid"));
+      document.querySelectorAll(".error-msg").forEach(el => el.classList.remove("visible"));
+
+      document.getElementById("confirmation").classList.remove("active");
+      document.getElementById("booking-flow").style.display = "block";
+      showStep(1);
+    }
+  </script>
 </body>
 </html>
